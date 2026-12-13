@@ -1,94 +1,40 @@
 # Deep Cleaner
 
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-006399?style=flat-square)
-![Runtime](https://img.shields.io/badge/.NET%20Framework-4.x%20(Built--in)-112034?style=flat-square)
-![Architecture](https://img.shields.io/badge/Build-Single--File%20WinForms-48586F?style=flat-square)
+Deep Cleaner is a Windows desktop uninstaller and leftover scanner. Extract **DeepCleaner-Windows-x64.zip**, then open **DeepCleaner.exe** from the extracted folder on Windows 10 or 11 (x64). Keep the bundled DLLs and the **ui** folder beside the executable. The interactive Three.js header uses the Microsoft Edge WebView2 Runtime.
 
-A lightweight, single-file Windows desktop utility to uninstall desktop applications and safely review and remove leftover folders and registry keys—with zero external dependencies.
+## Uninstall an app
 
----
+Select an app, click **Uninstall**, and choose a mode.
 
-## Overview
+| Mode | What it does |
+| --- | --- |
+| Only uninstall app | Runs the app's registered uninstaller. |
+| Uninstall and review leftover files | Runs the uninstaller, then shows matching files and folders for review. |
+| Complete clean | Runs the uninstaller, then shows matching files, folders, and registry keys for review. |
 
-Standard application uninstallers frequently leave behind configuration directories, cached data, and orphaned registry entries. **Deep Cleaner** streamlines the full cleanup workflow in a clean, native WinForms interface while prioritizing safety:
+Check the items you want to remove and confirm. Windows sends eligible files and folders to the Recycle Bin. Empty the relevant Recycle Bin items to reclaim the space. Registry keys are exported before deletion. Click **Registry backups** to see those exports.
 
-- **Folders are never permanently wiped directly** — they are moved to the Windows **Recycle Bin**.
-- **Registry keys are backed up automatically** as `.reg` files before deletion.
-- **Read-only preview mode** lets you inspect potential leftovers before touching anything.
+## Inspect installed and removed apps
 
----
+- Click **App info** to inspect an installed app without enabling removal. The scan can show its Windows uninstall registration, registered install location or icon, and matching files and keys.
+- Click **Find removed app** if you removed the app in Windows Settings. Enter its app or folder name and, if known, its publisher.
+- Look for **Hidden File** or **Hidden Folder** in the results. Select a result and click **View details** to see its match reason, paths inside folders, or registry subkeys and value names.
+- Use **Copy path** or **Export report** to keep a record of what the scan found.
 
-## Key Features
+The scan uses Windows registration and app-name matches in common installation, application-data, Start Menu, and Software registry locations. It can miss files and keys in custom or protected locations. Inspection-only matches are displayable but cannot be checked for cleanup. Registry and folder detail views display up to approximately 10,000 lines. Microsoft Store package uninstall is outside this version's scope.
 
-- **Installed App Inventory**: Reads 64-bit and 32-bit Windows Uninstall registry entries (`HKCU` and `HKLM`), deduplicates them, and provides instant search by application name or publisher.
-- **Guided Uninstall & Scan**: Launches the app's native uninstaller (MSI via `msiexec.exe` or absolute `.exe` `UninstallString`), monitors exit/reboot codes, and scans for remaining files and registry keys once finished.
-- **Preview Only Mode**: Scans a selected application with selection checkboxes and removal disabled so you can audit potential leftovers safely.
-- **Find Removed Apps**: Searches for leftover folders and registry keys of programs that were already uninstalled (e.g., via Windows Settings) using exact app and optional publisher names.
-- **Inspection & Reporting**:
-  - Live metrics for **Apps shown**, **Space in scan**, and **Space selected**.
-  - Results sorted by type and size (largest folders first).
-  - Quick actions to **Open folder** in Explorer, **Copy path**, or **Export report** to a UTF-8 `.txt` file.
-- **One-Click Registry Backups**: Direct header shortcut to `%LOCALAPPDATA%\Deep Cleaner\Registry Backups`.
+## CLI tools and AI skills
 
----
+Click **CLI tools and skills** to see globally installed npm command-line packages, such as OpenCode, and skill folders used by OpenCode and Antigravity. The list includes the package version or skill source and its full location. Use **Scan a project** to inspect skills in a selected project folder.
 
-## Workflow
+Choose **Remove selected** to uninstall a global npm package through npm or recycle a standalone skill folder. Removing a linked skill removes its entry and keeps the target folder. Manage Antigravity plugin-bundled skills through their parent plugin. npm packages and skills are selected separately. The CLI inventory covers global npm packages with command entries. Other package-manager installs can appear in the desktop list if they have Windows uninstall registrations.
 
-1. **Launch `DeepCleaner.exe`** on Windows 10 or Windows 11.
-2. **Select an application** from the list (or use the search bar to filter by name/publisher):
-   - Choose **Uninstall and scan** to run the program's uninstaller and then scan for leftovers.
-   - Choose **Preview only** to inspect potential matches without enabling deletion.
-   - Choose **Scan leftovers** if the app was already removed and still appears, or **Find removed app** to search by exact folder/registry key name.
-3. **Review the results**:
-   - Double-click a folder (or click **Open folder**) to inspect its contents before deleting.
-   - Check the specific folders and registry keys you want to remove.
-4. **Click Remove selected**:
-   - Checked folders are sent to the **Windows Recycle Bin** (empty the Recycle Bin when ready to reclaim disk space).
-   - Checked registry keys are exported to `%LOCALAPPDATA%\Deep Cleaner\Registry Backups\<id>.reg` before removal.
+## Build from source
 
----
-
-## Scan Scope & Safety Guards
-
-Deep Cleaner uses strict exact-name matching rather than fuzzy heuristics to avoid false positives.
-
-| Target | Locations Scanned |
-| :--- | :--- |
-| **Filesystem** | `Program Files`, `Program Files (x86)`, `AppData\Roaming`, `AppData\Local`, `AppData\Local\Programs`, `ProgramData`, and verified `InstallLocation` |
-| **Registry** | `HKCU\SOFTWARE\<App>` (and `<Publisher>\<App>`), `HKLM\SOFTWARE\<App>` (and `<Publisher>\<App>`) across 64-bit and 32-bit views |
-
-### Built-in Protections
-- **System Name Blocklist**: Rejects short names (`< 3` characters) and generic system names (`Microsoft`, `Windows`, `Common Files`, `Program Files`, `ProgramData`, `Temp`, `Local`, `Roaming`, etc.).
-- **Reparse Point Guard**: Skips paths containing symbolic links or directory junctions to prevent unintended traversal.
-- **Root Containment Check**: Ensures every candidate folder is strictly inside an expected application or data root.
-- **Non-Destructive Defaults**: Removal requires explicit confirmation, uses the Recycle Bin for directories, and exports `.reg` backups before deleting registry keys.
-
----
-
-## Build & Verification
-
-Deep Cleaner is written in a single C# source file (`DeepCleaner.cs`) and compiles with the .NET Framework compiler included in Windows—no Visual Studio or NuGet packages required.
-
-### Build from Source
-
-Run in PowerShell from the repository root:
+From PowerShell in the project folder, run:
 
 ```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ /out:DeepCleaner.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:Microsoft.VisualBasic.dll DeepCleaner.cs
+.\Build.ps1
 ```
 
-### Run Built-in Self-Checks
-
-Verify path guards, uninstaller command parsing, leftover matching, and UI layout checks:
-
-```powershell
-.\DeepCleaner.exe --check
-```
-
----
-
-## Requirements & Limitations
-
-- **OS**: Windows 10 or Windows 11 (uses the built-in .NET Framework 4.x).
-- **Permissions**: Removing entries under `Program Files`, `ProgramData`, or `HKLM` may require running `DeepCleaner.exe` as Administrator.
-- **Scope**: Supports registered desktop uninstallers using Windows Installer (MSI) or an absolute `.exe` path. Custom install directories, Microsoft Store (UWP/MSIX) packages, and protected system locations require manual handling.
+The x64 build uses .NET Framework, WebView2 SDK 1.0.4370.26, and Three.js 0.187.0. The distributable ZIP contains the executable, WebView2 DLLs, UI assets and their license files. The WebView2 Runtime itself is provided by Windows or Microsoft.

@@ -1,0 +1,3 @@
+html, body, #scene { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: radial-gradient(ellipse at 54% 55%, #204b47, #13262b 69%); }
+canvas { display: block; }
