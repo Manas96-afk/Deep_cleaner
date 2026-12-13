@@ -1,6 +1,37 @@
 # Deep Cleaner
 
-Deep Cleaner is a Windows desktop uninstaller and leftover scanner. Extract **DeepCleaner-Windows-x64.zip**, then open **DeepCleaner.exe** from the extracted folder on Windows 10 or 11 (x64). Keep the bundled DLLs and the **ui** folder beside the executable. The interactive Three.js header uses the Microsoft Edge WebView2 Runtime.
+Deep Cleaner is a Windows desktop uninstaller and leftover scanner. The interactive Three.js header uses the Microsoft Edge WebView2 Runtime.
+
+## How to run
+
+### Prerequisites
+- **OS**: Windows 10 or Windows 11 (x64)
+- **Runtime**: .NET Framework 4.x (included with Windows) and Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and most Windows 10 systems)
+
+### Option 1: Run directly (prebuilt / ZIP)
+1. Clone this repository or extract **DeepCleaner-Windows-x64.zip** into a folder.
+2. Make sure **DeepCleaner.exe**, the WebView2 DLLs (`Microsoft.Web.WebView2.Core.dll`, `Microsoft.Web.WebView2.WinForms.dll`, `WebView2Loader.dll`), and the **ui** folder remain in the same directory.
+3. Double-click **DeepCleaner.exe**, or launch it from PowerShell:
+
+```powershell
+.\DeepCleaner.exe
+```
+
+> **Tip:** To remove leftover files in `Program Files` or keys under `HKLM`, run **DeepCleaner.exe** (or your terminal) as **Administrator**.
+
+### Option 2: Build and run from source
+From PowerShell in the project folder:
+
+```powershell
+.\Build.ps1
+.\DeepCleaner.exe
+```
+
+### Optional diagnostic checks
+```powershell
+.\DeepCleaner.exe --check          # Run built-in logic and UI checks
+.\DeepCleaner.exe --check-webview  # Verify WebView2 header initialization
+```
 
 ## Uninstall an app
 
